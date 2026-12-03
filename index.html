@@ -2301,7 +2301,7 @@
       // ==================== RENDERING: DASHBOARD ====================
       function renderDashboard() {
         const total = state.trees.length;
-        const healthy = state.trees.filter((t) => t.status === 'Healthy').length;
+        const healthy = state.trees.filter((t) => t.status === 'Healthy' && daysSince(t.lastWatered) < 3).length;
         const attention = total - healthy;
         const healthyPct = total > 0 ? Math.round((healthy / total) * 100) : 0;
         const totalCo2 = state.trees.reduce((sum, t) => sum + (CO2_BY_STAGE[t.stage] || 4), 0);
