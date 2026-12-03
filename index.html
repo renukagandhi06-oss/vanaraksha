@@ -142,6 +142,10 @@
           <i data-lucide="trophy" class="w-4 h-4"></i>
           <span>Leaderboard</span>
         </button>
+        <button type="button" data-nav="learn" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+          <span>Learn</span>
+        </button>
       </nav>
 
       <!-- Primary CTA -->
@@ -552,10 +556,118 @@
       <div id="leaderboard-container" class="space-y-3"></div>
     </section>
 
+    <!-- ==================== VIEW 5: INTERACTIVE ECO-ACADEMY & VISUAL CONCEPTS ==================== -->
+    <section id="view-learn" class="tab-panel space-y-5">
+      <!-- Stage 1: Welcome Start Screen -->
+      <div id="academy-start-screen" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-800 via-teal-800 to-slate-900 text-white p-6 sm:p-10 shadow-xl">
+        <div class="max-w-2xl space-y-4">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-xs font-bold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+            INTERACTIVE BOTANY &amp; TREE CARE STUDIO
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">Learn Tree Science Visually, One Tap at a Time</h2>
+          <p class="text-sm sm:text-base text-emerald-100/90 leading-relaxed">
+            Explore 6 interactive eco-subjects with labeled botanical diagrams, practical care guides, quick quizzes, and a 24/7 <strong>Eco-Mentor Chatbot</strong> connected live to your plantation data.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="button" id="btn-academy-start" class="px-6 py-3 rounded-2xl bg-white text-emerald-900 hover:bg-emerald-50 text-sm font-extrabold shadow-lg transition inline-flex items-center gap-2">
+              <span>Start Learning</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+            <button type="button" id="btn-academy-open-mentor" class="px-5 py-3 rounded-2xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-300/40 text-white text-sm font-bold transition inline-flex items-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              <span>Ask Eco-Mentor</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-3 pt-4 max-w-md text-center">
+            <div class="rounded-2xl bg-white/10 p-3">
+              <div class="text-lg font-extrabold">6</div>
+              <div class="text-[11px] text-emerald-100">Eco Subjects</div>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-3">
+              <div class="text-lg font-extrabold">18</div>
+              <div class="text-[11px] text-emerald-100">Visual Concepts</div>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-3">
+              <div class="text-lg font-extrabold">24/7</div>
+              <div class="text-[11px] text-emerald-100">Eco-Mentor AI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 2: Subject Selector Grid -->
+      <div id="academy-subjects-screen" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Choose an Eco-Subject</h2>
+            <p class="text-xs text-slate-500">Tap any subject to open labeled diagrams, plain-English concepts, and interactive quizzes.</p>
+          </div>
+          <button type="button" id="btn-academy-back-start" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">← Start Screen</button>
+        </div>
+        <div id="academy-subject-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Stage 3: Interactive Concept + Diagram Viewer -->
+      <div id="academy-detail-screen" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <button type="button" id="btn-academy-back-subjects" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">← Subjects</button>
+            <div>
+              <h2 id="academy-detail-title" class="text-base sm:text-lg font-extrabold text-slate-900">Subject</h2>
+              <p id="academy-detail-sub" class="text-[11px] text-slate-500">Interactive diagram &amp; concept guide</p>
+            </div>
+          </div>
+          <button type="button" id="btn-ask-mentor-topic" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span>Ask Mentor About This</span>
+          </button>
+        </div>
+
+        <!-- Concept Tabs -->
+        <div id="academy-concept-tabs" class="flex flex-wrap gap-2"></div>
+
+        <!-- 2-Column Diagram + Explanation Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left: Labeled Visual Diagram -->
+          <div class="lg:col-span-6 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Visual Concept Diagram</span>
+              <span id="academy-diagram-tag" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Labeled SVG</span>
+            </div>
+            <div id="academy-diagram-box" class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3 flex items-center justify-center min-h-[260px]"></div>
+          </div>
+
+          <!-- Right: Explanation + Practical Tips + Quick Quiz -->
+          <div class="lg:col-span-6 flex flex-col gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-3">
+              <h3 id="academy-concept-heading" class="text-lg font-extrabold text-slate-900">Concept Title</h3>
+              <p id="academy-concept-body" class="text-sm text-slate-600 leading-relaxed"></p>
+              <div class="pt-1 space-y-2">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Key Field Takeaways</div>
+                <ul id="academy-concept-points" class="space-y-1.5 text-xs text-slate-700"></ul>
+              </div>
+            </div>
+
+            <!-- Interactive 1-Tap Quick Check Quiz -->
+            <div class="bg-emerald-50/70 rounded-2xl p-4 sm:p-5 border border-emerald-200/80 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Quick Knowledge Check</span>
+                <span class="text-[10px] font-bold text-emerald-700">Tap an option</span>
+              </div>
+              <p id="academy-quiz-q" class="text-xs sm:text-sm font-bold text-slate-900"></p>
+              <div id="academy-quiz-opts" class="grid grid-cols-1 gap-2"></div>
+              <div id="academy-quiz-feedback" class="hidden text-xs font-semibold rounded-xl p-2.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Mobile Bottom Navigation Bar (4 Tabs) -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 px-2 py-1.5 grid grid-cols-4 gap-1 shadow-lg" aria-label="Mobile Navigation">
+  <!-- Mobile Bottom Navigation Bar (5 Tabs) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 px-1.5 py-1.5 grid grid-cols-5 gap-1 shadow-lg" aria-label="Mobile Navigation">
     <button type="button" data-nav="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-semibold text-emerald-700 bg-emerald-50">
       <i data-lucide="layout-dashboard" class="w-5 h-5 mb-0.5"></i>
       <span>Home</span>
@@ -572,7 +684,44 @@
       <i data-lucide="trophy" class="w-5 h-5 mb-0.5"></i>
       <span>Leaders</span>
     </button>
+    <button type="button" data-nav="learn" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-medium text-slate-500">
+      <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+      <span>Learn</span>
+    </button>
   </nav>
+
+  <!-- Floating Eco-Mentor Chatbot Button & Slide-Up Drawer -->
+  <button type="button" id="btn-fab-mentor" class="fixed right-4 bottom-20 md:bottom-6 z-40 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xl flex items-center gap-2 transition" title="Ask VanaRaksha Eco-Mentor">
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    <span>Eco-Mentor</span>
+  </button>
+
+  <div id="mentor-chat-drawer" class="hidden fixed inset-x-3 bottom-20 md:inset-x-auto md:right-5 md:bottom-20 md:w-[390px] z-50 bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[72vh]">
+    <div class="px-4 py-3 bg-gradient-to-r from-emerald-700 to-teal-700 text-white flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center font-extrabold text-sm">🌿</div>
+        <div>
+          <div class="text-sm font-extrabold leading-tight">VanaRaksha Eco-Mentor</div>
+          <div class="text-[10px] text-emerald-100">Plant Care &amp; Live Tree Data Assistant</div>
+        </div>
+      </div>
+      <button type="button" id="btn-close-mentor" class="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold">Close ✕</button>
+    </div>
+
+    <div id="mentor-messages" class="p-3.5 space-y-2.5 overflow-y-auto flex-1 bg-slate-50 text-xs"></div>
+
+    <div id="mentor-quick-chips" class="px-3 py-2 bg-white border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto">
+      <button type="button" data-mentor-q="Which of my trees need water?" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] font-semibold border border-emerald-200">Which trees need water?</button>
+      <button type="button" data-mentor-q="Why are leaves turning yellow?" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] font-semibold border border-emerald-200">Yellow leaves?</button>
+      <button type="button" data-mentor-q="How does Overwatering Shield work?" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] font-semibold border border-emerald-200">Overwatering Shield?</button>
+      <button type="button" data-mentor-q="Best native trees for Bengaluru?" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] font-semibold border border-emerald-200">Bengaluru trees?</button>
+    </div>
+
+    <form id="mentor-chat-form" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2">
+      <input id="mentor-input" type="text" placeholder="Ask about any tree, leaf, soil, or CO2..." class="flex-1 px-3 py-2 rounded-xl bg-slate-100 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Send</button>
+    </form>
+  </div>
 
   <!-- ==================== MODAL: LOG NEW TREE (LANDMARK + AREA + GPS) ==================== -->
   <div id="modal-add-tree" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4">
@@ -3649,7 +3798,670 @@
         }
       } catch (e) {}
       loadLocalCache();
+
+      // ==================== ECO-ACADEMY & ECO-MENTOR CHATBOT ====================
+      const ACADEMY_SUBJECTS = [
+        {
+          id: 'sapling',
+          title: 'Sapling Care & Survival',
+          subtitle: 'Planting depth, mulching & first-90-day survival science',
+          badge: '3 Concepts + Diagram',
+          color: 'from-emerald-600 to-teal-600',
+          icon: '🌱',
+          diagramTag: 'Sapling Cross-Section',
+          diagramSvg: `<svg viewBox="0 0 360 220" class="w-full h-auto">
+            <rect x="0" y="0" width="360" height="110" fill="#ecfdf5"/>
+            <rect x="0" y="110" width="360" height="110" fill="#92400e" opacity="0.18"/>
+            <line x1="0" y1="110" x2="360" y2="110" stroke="#78350f" stroke-width="2"/>
+            <ellipse cx="180" cy="112" rx="75" ry="12" fill="#d97706" opacity="0.55"/>
+            <path d="M180 110 L180 48" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="158" cy="58" rx="22" ry="11" fill="#10b981" transform="rotate(-25 158 58)"/>
+            <ellipse cx="202" cy="56" rx="22" ry="11" fill="#059669" transform="rotate(25 202 56)"/>
+            <ellipse cx="180" cy="36" rx="18" ry="10" fill="#34d399"/>
+            <path d="M180 112 C175 138, 155 150, 145 170 M180 112 C185 142, 205 155, 218 172 M180 112 L180 182" stroke="#78350f" stroke-width="3" fill="none"/>
+            <circle cx="180" cy="145" r="32" fill="none" stroke="#b45309" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <text x="16" y="30" font-size="11" font-weight="bold" fill="#065f46">1. Root Collar at Soil Level</text>
+            <text x="225" y="102" font-size="10" font-weight="bold" fill="#92400e">2. Mulch Ring (5 cm)</text>
+            <text x="222" y="156" font-size="10" font-weight="bold" fill="#78350f">3. Loose Root Ball Pit</text>
+            <text x="16" y="198" font-size="10" fill="#475569">Tip: Keep mulch 3 cm away from stem to prevent rot</text>
+          </svg>`,
+          concepts: [
+            {
+              name: '1. Proper Planting Pit',
+              body: 'Dig a pit twice as wide as the root ball, but only as deep as the root ball itself. Burying the stem too deep suffocates the root collar and kills young saplings within weeks.',
+              points: [
+                'Keep the root collar flush with ground level.',
+                'Mix 60% native soil + 30% compost + 10% sand for drainage.',
+                'Press soil gently to remove air pockets without compacting it hard.'
+              ],
+              quiz: {
+                q: 'How deep should you plant a sapling root ball?',
+                opts: ['Flush with ground level (same depth as nursery bag)', 'Twice as deep so the stem is buried', 'Half exposed above soil'],
+                ans: 0,
+                explain: 'Correct! Keeping the root collar flush with soil level prevents stem rot and encourages fast outward root growth.'
+              }
+            },
+            {
+              name: '2. Mulching & Water Basin',
+              body: 'A shallow circular soil rim around the sapling holds water directly above the roots, while a 5 cm layer of dry leaves (mulch) reduces Bengaluru summer evaporation by up to 60%.',
+              points: [
+                'Shape a doughnut-shaped mulch ring—never pile mulch touching the stem.',
+                'Dry leaves, cocopeat, or wood chips cool soil by 4-6 C.',
+                'Mulch naturally decomposes into humus over 3-4 months.'
+              ],
+              quiz: {
+                q: 'Why should mulch stay 3 cm away from the sapling stem?',
+                opts: ['To trap moisture against bark', 'To prevent fungal stem rot and pests', 'It looks nicer'],
+                ans: 1,
+                explain: 'Spot on! Wet mulch pressed against young bark causes fungal collar rot.'
+              }
+            },
+            {
+              name: '3. First 90-Day Survival',
+              body: 'Over 70% of urban plantation losses happen in the first 90 days before roots anchor into subsoil. Consistent watering and simple bamboo staking double survival rates.',
+              points: [
+                'Tie loosely to a bamboo stake in windy open areas.',
+                'Water early morning (6-9 AM) or evening (5-7 PM) to cut evaporation.',
+                'Track every watering on VanaRaksha so no sapling goes 3+ days dry.'
+              ],
+              quiz: {
+                q: 'When is the best time of day to water saplings?',
+                opts: ['High noon (12-2 PM)', 'Early morning or late afternoon', 'Only when leaves turn brown'],
+                ans: 1,
+                explain: 'Correct! Morning or evening watering minimizes evaporation and lets roots absorb moisture steadily.'
+              }
+            }
+          ]
+        },
+        {
+          id: 'watering',
+          title: 'Watering & Overwatering Shield',
+          subtitle: 'Root-rot physics, stage cooldowns & live rain locks',
+          badge: '3 Concepts + Diagram',
+          color: 'from-sky-600 to-blue-700',
+          icon: '💧',
+          diagramTag: 'Root Oxygen vs. Root Rot',
+          diagramSvg: `<svg viewBox="0 0 360 220" class="w-full h-auto">
+            <rect x="10" y="15" width="160" height="190" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+            <rect x="190" y="15" width="160" height="190" rx="14" fill="#fff1f2" stroke="#f43f5e" stroke-width="2"/>
+            <text x="90" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">Healthy Moist Soil</text>
+            <text x="270" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#9f1239">Overwatered (Root Rot)</text>
+            <rect x="24" y="55" width="132" height="105" rx="8" fill="#d1fae5"/>
+            <circle cx="55" cy="90" r="8" fill="#ffffff" stroke="#059669"/><circle cx="115" cy="115" r="8" fill="#ffffff" stroke="#059669"/>
+            <path d="M90 55 L90 145 M90 85 L62 125 M90 95 L122 135" stroke="#065f46" stroke-width="3" fill="none"/>
+            <text x="90" y="182" text-anchor="middle" font-size="9.5" fill="#065f46">O2 Air Pockets + Water Film</text>
+            <rect x="204" y="55" width="132" height="105" rx="8" fill="#93c5fd"/>
+            <path d="M270 55 L270 135 M270 85 L248 120 M270 95 L295 125" stroke="#881337" stroke-width="3" stroke-dasharray="4 2" fill="none"/>
+            <text x="270" y="182" text-anchor="middle" font-size="9.5" fill="#9f1239">Zero Oxygen -> Fungal Rot!</text>
+          </svg>`,
+          concepts: [
+            {
+              name: '1. Why Overwatering Kills Trees',
+              body: 'Plant roots breathe oxygen stored in tiny air pockets between soil grains. Flooding soil every few hours pushes all oxygen out, suffocating roots and triggering fungal root rot.',
+              points: [
+                'Overwatered leaves droop and turn yellow just like dry leaves.',
+                'Always check top 2 inches of soil before watering.',
+                'Deep, spaced-out watering grows deeper drought-proof roots.'
+              ],
+              quiz: {
+                q: 'What actually suffocates roots when a tree is overwatered?',
+                opts: ['Too much sunlight', 'Water displaces oxygen pockets in soil', 'Too much nitrogen'],
+                ans: 1,
+                explain: 'Exactly right! Roots need oxygen in soil pores—standing water suffocates them.'
+              }
+            },
+            {
+              name: '2. VanaRaksha Stage Cooldowns',
+              body: 'Different growth stages hold different amounts of moisture. VanaRaksha enforces automatic cooldown locks: 24 hours for Saplings, 48 hours for Young trees, and 72 hours for Mature trees.',
+              points: [
+                'Saplings (shallow roots): 24h cooldown between waterings.',
+                'Young trees (medium roots): 48h cooldown.',
+                'Mature trees (deep taproots): 72h cooldown.'
+              ],
+              quiz: {
+                q: 'What is VanaRaksha\'s Overwatering Shield cooldown for a Young tree?',
+                opts: ['12 hours', '48 hours', '10 days'],
+                ans: 1,
+                explain: 'Correct! Sapling = 24h, Young = 48h, Mature = 72h.'
+              }
+            },
+            {
+              name: '3. Live Rain Auto-Lock',
+              body: 'Before allowing a volunteer to water, VanaRaksha checks live Open-Meteo rainfall. If live rain is >= 0.5 mm or daily forecast is >= 5 mm, watering locks automatically to save water.',
+              points: [
+                'Prevents wasted water during Bengaluru monsoon showers.',
+                'Combines with 30m Haversine GPS geofencing + live camera proof.',
+                'Every verified watering earns +5 Leaderboard points.'
+              ],
+              quiz: {
+                q: 'When does Open-Meteo Rain Auto-Lock pause watering?',
+                opts: ['Live rain >= 0.5 mm or daily forecast >= 5 mm', 'Only during cyclones', 'Never'],
+                ans: 0,
+                explain: 'Correct! Rain Auto-Lock saves water and prevents waterlogging before showers.'
+              }
+            }
+          ]
+        },
+        {
+          id: 'exg',
+          title: 'Leaf Health & ExG Vision',
+          subtitle: 'How AI identifies species & measures chlorophyll greenness',
+          badge: '3 Concepts + Diagram',
+          color: 'from-violet-600 to-indigo-600',
+          icon: '🔬',
+          diagramTag: 'ExG = 2G - R - B Spectrum',
+          diagramSvg: `<svg viewBox="0 0 360 220" class="w-full h-auto">
+            <rect x="12" y="14" width="336" height="192" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+            <text x="180" y="38" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Excess Green Index: ExG = 2G - R - B</text>
+            <rect x="28" y="60" width="95" height="72" rx="10" fill="#fef2f2" stroke="#f43f5e"/>
+            <text x="75" y="88" text-anchor="middle" font-size="11" font-weight="bold" fill="#be123c">At Risk</text>
+            <text x="75" y="106" text-anchor="middle" font-size="9.5" fill="#881337">ExG &lt; 0.06</text>
+            <text x="75" y="122" text-anchor="middle" font-size="8.5" fill="#64748b">Brown / Dry Leaf</text>
+            <rect x="133" y="60" width="95" height="72" rx="10" fill="#fffbeb" stroke="#f59e0b"/>
+            <text x="180" y="88" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">Needs Water</text>
+            <text x="180" y="106" text-anchor="middle" font-size="9.5" fill="#92400e">0.06 - 0.14</text>
+            <text x="180" y="122" text-anchor="middle" font-size="8.5" fill="#64748b">Pale / Yellowing</text>
+            <rect x="238" y="60" width="95" height="72" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+            <text x="285" y="88" text-anchor="middle" font-size="11" font-weight="bold" fill="#047857">Healthy</text>
+            <text x="285" y="106" text-anchor="middle" font-size="9.5" fill="#065f46">ExG &gt; 0.14</text>
+            <text x="285" y="122" text-anchor="middle" font-size="8.5" fill="#64748b">Rich Chlorophyll</text>
+            <rect x="28" y="152" width="305" height="36" rx="8" fill="#f1f5f9"/>
+            <text x="180" y="174" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#334155">Runs 100% in browser Canvas (0 server cost) + Pl@ntNet Species AI</text>
+          </svg>`,
+          concepts: [
+            {
+              name: '1. Chlorophyll & RGB Reflection',
+              body: 'Healthy leaves absorb Red and Blue light for photosynthesis and strongly reflect Green light. Stressed or dehydrated leaves lose chlorophyll, raising Red/Yellow reflectance.',
+              points: [
+                'Formula from Woebbecke et al. (1995): ExG = 2G - R - B.',
+                'Runs instantly on the phone canvas without paid GPU servers.',
+                'Separates vibrant green foliage from yellowed or dry leaves.'
+              ],
+              quiz: {
+                q: 'What does the Excess Green (ExG) formula calculate?',
+                opts: ['2G - R - B (chlorophyll greenness)', 'R + G + B brightness', 'GPS distance'],
+                ans: 0,
+                explain: 'Correct! ExG = 2G - R - B isolates strong green chlorophyll reflectance.'
+              }
+            },
+            {
+              name: '2. Pl@ntNet AI + Cloudflare Proxy',
+              body: 'When you scan a plant, your photo is sent through VanaRaksha\'s Cloudflare Worker proxy to Pl@ntNet AI v2 (trained on 300,000+ botanical images) to identify exact species and confidence.',
+              points: [
+                'API key stays encrypted on Cloudflare—never exposed in HTML.',
+                'Fair free limits: 2 guest scans/day, 5 volunteer scans/day.',
+                'Works for both standalone public scanning and logging new trees.'
+              ],
+              quiz: {
+                q: 'Why does VanaRaksha route AI scans through a Cloudflare Worker?',
+                opts: ['To slow down requests', 'To keep the Pl@ntNet API key secret and enforce fair daily limits', 'To store tree photos'],
+                ans: 1,
+                explain: 'Spot on! Cloudflare protects the API key and prevents abuse.'
+              }
+            },
+            {
+              name: '3. Reading Yellowing Leaves',
+              body: 'Yellow leaves (chlorosis) are an early warning sign. Soft, drooping yellow leaves usually mean overwatering; crisp, curling brown edges mean underwatering or heat stress.',
+              points: [
+                'Lower leaves yellowing + soggy soil -> stop watering for 3 days.',
+                'Crispy brown tips + dry cracked soil -> deep water + add mulch.',
+                'Yellow veins on new leaves -> add organic compost/iron.'
+              ],
+              quiz: {
+                q: 'Soft, drooping yellow leaves in wet soil usually indicate:',
+                opts: ['Overwatering / poor drainage', 'Not enough water', 'Too much shade'],
+                ans: 0,
+                explain: 'Correct! Let the top soil dry out before watering again.'
+              }
+            }
+          ]
+        },
+        {
+          id: 'native',
+          title: 'Native Bengaluru Trees',
+          subtitle: 'High-survival native species suited for Bengaluru climate',
+          badge: '3 Concepts + Diagram',
+          color: 'from-amber-500 to-orange-600',
+          icon: '🌳',
+          diagramTag: 'Urban Canopy Layers',
+          diagramSvg: `<svg viewBox="0 0 360 220" class="w-full h-auto">
+            <rect x="0" y="0" width="360" height="175" fill="#f0fdf4"/>
+            <rect x="0" y="175" width="360" height="45" fill="#78350f" opacity="0.22"/>
+            <rect x="65" y="115" width="12" height="60" fill="#78350f"/>
+            <circle cx="71" cy="88" r="38" fill="#15803d"/>
+            <text x="71" y="92" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">Neem / Honge</text>
+            <text x="71" y="198" text-anchor="middle" font-size="9" font-weight="bold" fill="#065f46">Large Shade (8-12m)</text>
+            <rect x="180" y="132" width="9" height="43" fill="#92400e"/>
+            <circle cx="185" cy="112" r="27" fill="#10b981"/>
+            <text x="185" y="115" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ffffff">Guava / Jamun</text>
+            <text x="185" y="198" text-anchor="middle" font-size="9" font-weight="bold" fill="#065f46">Fruit Layer (4-6m)</text>
+            <rect x="285" y="152" width="6" height="23" fill="#15803d"/>
+            <circle cx="288" cy="144" r="18" fill="#34d399"/>
+            <text x="288" y="147" text-anchor="middle" font-size="9" font-weight="bold" fill="#064e3b">Tulsi / Ixora</text>
+            <text x="288" y="198" text-anchor="middle" font-size="9" font-weight="bold" fill="#065f46">Shrubs &amp; Pollinators</text>
+          </svg>`,
+          concepts: [
+            {
+              name: '1. Why Native Species Win',
+              body: 'Native Karnataka species like Honge (Pongamia), Neem, Jamun, and Peepal evolved for Bengaluru\'s red soil and dry summers—surviving with 50% less water than exotic ornamental trees.',
+              points: [
+                'Deep roots withstand Bengaluru monsoon winds without uprooting.',
+                'Support native birds, bees, and butterflies.',
+                'Higher survival rate during summer water shortages.'
+              ],
+              quiz: {
+                q: 'Why do native trees like Neem and Honge outperform exotic ornamentals in Bengaluru?',
+                opts: ['They need more chemical fertilizer', 'They are adapted to local soil, climate, and drought', 'They never need sunlight'],
+                ans: 1,
+                explain: 'Correct! Native trees thrive naturally in local soil with far less water.'
+              }
+            },
+            {
+              name: '2. Fruit & Medicinal Favorites',
+              body: 'Guava, Jamun, Mango, Sweet Basil (Tulsi), and Curry Leaf give communities direct nutrition and medicine—motivating nearby residents to protect and water them voluntarily.',
+              points: [
+                'Guava: Fast-growing, fruits in 2-3 years, loves full sun.',
+                'Sweet Basil (Tulsi): Medicinal herb, needs well-drained soil.',
+                'Ixora & Hibiscus: Hardy flowering shrubs that attract pollinators.'
+              ],
+              quiz: {
+                q: 'Why do community drives mix fruit trees like Guava with shade trees?',
+                opts: ['Residents take better care of trees that give fruit and utility', 'Fruit trees need zero water', 'They grow indoors'],
+                ans: 0,
+                explain: 'Exactly! Community ownership skyrockets when trees provide direct local value.'
+              }
+            },
+            {
+              name: '3. Smart Spacing Rules',
+              body: 'Planting large canopy trees too close to walls or power lines forces municipal pruning later. Match tree mature size to the site before digging.',
+              points: [
+                'Large shade trees (Neem/Honge): 6-8 m spacing, away from cables.',
+                'Medium fruit trees (Guava): 3-4 m spacing.',
+                'Shrubs & herbs (Tulsi/Ixora): 1 m spacing along borders.'
+              ],
+              quiz: {
+                q: 'What is the ideal spacing for large shade trees like Neem or Honge?',
+                opts: ['0.5 meters', '6 to 8 meters', '50 meters'],
+                ans: 1,
+                explain: 'Correct! 6-8 m gives wide canopies room to spread cleanly.'
+              }
+            }
+          ]
+        },
+        {
+          id: 'soil',
+          title: 'Soil, Compost & Organic Pests',
+          subtitle: 'Building living soil & zero-chemical neem pest care',
+          badge: '3 Concepts + Diagram',
+          color: 'from-amber-700 to-yellow-600',
+          icon: '🪱',
+          diagramTag: 'Ideal Potting / Pit Mix',
+          diagramSvg: `<svg viewBox="0 0 360 220" class="w-full h-auto">
+            <rect x="20" y="20" width="320" height="45" rx="8" fill="#fef3c7" stroke="#d97706"/>
+            <text x="180" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">Top Layer: Dry Leaf Mulch (5 cm Moisture Lock)</text>
+            <rect x="20" y="75" width="320" height="55" rx="8" fill="#d1fae5" stroke="#059669"/>
+            <text x="180" y="100" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">30% Vermicompost / Kitchen Compost</text>
+            <text x="180" y="117" text-anchor="middle" font-size="9.5" fill="#047857">Slow-release Nitrogen, Phosphorus &amp; Microbes</text>
+            <rect x="20" y="140" width="320" height="60" rx="8" fill="#ffedd5" stroke="#c2410c"/>
+            <text x="180" y="167" text-anchor="middle" font-size="11" font-weight="bold" fill="#9a3412">60% Red Loam Soil + 10% Coarse Sand</text>
+            <text x="180" y="185" text-anchor="middle" font-size="9.5" fill="#7c2d12">Structure, Root Anchor &amp; Fast Drainage</text>
+          </svg>`,
+          concepts: [
+            {
+              name: '1. Living Soil Recipe',
+              body: 'Healthy soil is alive with earthworms and beneficial fungi. Mixing vermicompost into Bengaluru red soil prevents hard crusting and feeds saplings naturally without synthetic fertilizers.',
+              points: [
+                'Top-dress with 2 handfuls of compost every 60 days.',
+                'Avoid chemical urea on tiny saplings—it can burn young roots.',
+                'Earthworms naturally aerate soil and boost water retention.'
+              ],
+              quiz: {
+                q: 'Why is vermicompost better than heavy chemical urea for young saplings?',
+                opts: ['It releases nutrients gently and builds soil microbes without burning roots', 'It costs more', 'It stops roots from growing'],
+                ans: 0,
+                explain: 'Correct! Organic compost feeds saplings safely and improves soil structure.'
+              }
+            },
+            {
+              name: '2. Zero-Cost Neem Oil Spray',
+              body: 'Aphids, mealybugs, and whiteflies love tender new shoots. A simple organic spray of 5 ml cold-pressed neem oil + 2 drops mild soap in 1 liter of water stops pests safely.',
+              points: [
+                'Spray under the leaves in the evening (not in harsh sun).',
+                'Harmless to earthworms, pets, and community volunteers.',
+                'Repeat once a week for 2 weeks if white mealybugs appear.'
+              ],
+              quiz: {
+                q: 'When should you spray organic neem oil on infected leaves?',
+                opts: ['At midday in direct hot sun', 'In the evening, covering the underside of leaves', 'Pour straight undiluted oil on roots'],
+                ans: 1,
+                explain: 'Spot on! Evening spraying prevents leaf burn and targets pests hiding under leaves.'
+              }
+            },
+            {
+              name: '3. Fixing Compacted Urban Soil',
+              body: 'Roadside urban soil is often packed rock-hard by construction and foot traffic, causing water to run off instead of soaking in.',
+              points: [
+                'Gently loosen the top 5 cm around the basin every month.',
+                'Never pour cement or tiles right up to a tree trunk.',
+                'Leave at least a 1m x 1m open soil square around street trees.'
+              ],
+              quiz: {
+                q: 'Why should pavements leave an open soil square around street trees?',
+                opts: ['So rainwater and oxygen can reach the roots', 'Only for decoration', 'To block sunlight'],
+                ans: 0,
+                explain: 'Correct! Sealed concrete starves urban trees of water and oxygen.'
+              }
+            }
+          ]
+        },
+        {
+          id: 'climate',
+          title: 'Carbon, Oxygen & Climate Math',
+          subtitle: 'How VanaRaksha computes CO2, O2 & 10-Year forecasts',
+          badge: '3 Concepts + Diagram',
+          color: 'from-teal-600 to-cyan-700',
+          icon: '🌍',
+          diagramTag: 'USDA i-Tree Impact Cycle',
+          diagramSvg: `<svg viewBox="0 0 360 220" class="w-full h-auto">
+            <rect x="12" y="14" width="336" height="192" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+            <text x="180" y="38" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#115e59">1 Mature Tree Annual Impact (USDA Benchmark)</text>
+            <rect x="28" y="58" width="140" height="68" rx="12" fill="#ffffff" stroke="#0d9488"/>
+            <text x="98" y="85" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f766e">22 kg</text>
+            <text x="98" y="106" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#475569">CO2 Absorbed / Year</text>
+            <rect x="192" y="58" width="140" height="68" rx="12" fill="#ffffff" stroke="#0284c7"/>
+            <text x="262" y="85" text-anchor="middle" font-size="18" font-weight="bold" fill="#0369a1">118 kg</text>
+            <text x="262" y="106" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#475569">O2 Produced / Year</text>
+            <rect x="28" y="142" width="304" height="46" rx="10" fill="#ccfbf1"/>
+            <text x="180" y="162" text-anchor="middle" font-size="10" font-weight="bold" fill="#115e59">Stage Scaling in VanaRaksha:</text>
+            <text x="180" y="178" text-anchor="middle" font-size="9.5" fill="#134e4a">Sapling: 4 kg CO2 | Young: 12 kg CO2 | Mature: 22 kg CO2</text>
+          </svg>`,
+          concepts: [
+            {
+              name: '1. Stage-Scaled USDA Math',
+              body: 'A newly planted sapling does not absorb as much carbon as a 15-year-old canopy tree. VanaRaksha uses honest stage-scaled USDA i-Tree benchmarks so reports never exaggerate impact.',
+              points: [
+                'Sapling: ~4 kg CO2 & 20 kg O2 per year.',
+                'Young Tree: ~12 kg CO2 & 65 kg O2 per year.',
+                'Mature Tree: ~22 kg CO2 & 118 kg O2 per year.'
+              ],
+              quiz: {
+                q: 'Why does VanaRaksha scale CO2 by growth stage (Sapling/Young/Mature)?',
+                opts: ['To give scientifically honest estimates instead of overclaiming', 'To make numbers bigger', 'Randomly'],
+                ans: 0,
+                explain: 'Spot on! Stage-scaling follows USDA i-Tree best practices for honest reporting.'
+              }
+            },
+            {
+              name: '2. 10-Year Canopy Growth Curve',
+              body: 'Every surviving sapling compounds in ecological value each year. Our 10-Year Forecast models how today\'s saplings transition into young and mature trees over a decade.',
+              points: [
+                '50 surviving saplings capture over 5,500+ kg CO2 in 10 years.',
+                'Survival matters more than planting count—10 cared trees beat 100 neglected ones.',
+                'Use the Home page Simulator (10-500 trees) to plan college drives.'
+              ],
+              quiz: {
+                q: 'What has greater 10-year climate impact?',
+                opts: ['Planting 100 saplings and letting 90 die', 'Planting 30 saplings with 90% verified survival', 'Both are equal'],
+                ans: 1,
+                explain: 'Exactly! 27 surviving trees deliver nearly 3x the canopy and carbon of 10 survivors.'
+              }
+            },
+            {
+              name: '3. Urban Heat Island Cooling',
+              body: 'Beyond CO2, urban tree shade cools asphalt and building walls by 2-5 C through shade and evapotranspiration—directly lowering neighbourhood summer heat in Bengaluru.',
+              points: [
+                'Leaves trap fine PM2.5/PM10 dust particles from traffic.',
+                'Roots absorb stormwater, recharging local groundwater tables.',
+                'Export your verified CSV audit anytime for college or NGO reviews.'
+              ],
+              quiz: {
+                q: 'How do urban trees reduce neighbourhood heat in Bengaluru?',
+                opts: ['Direct shade + cooling evapotranspiration from leaves', 'Reflecting heat downward', 'Blocking wind'],
+                ans: 0,
+                explain: 'Correct! Shade plus leaf evapotranspiration acts like a natural air conditioner.'
+              }
+            }
+          ]
+        }
+      ];
+
+      let activeAcademySubject = null;
+      let activeAcademyConceptIdx = 0;
+
+      function renderAcademySubjectGrid() {
+        const grid = document.getElementById('academy-subject-grid');
+        if (!grid) return;
+        grid.innerHTML = ACADEMY_SUBJECTS.map((s) => `
+          <button type="button" data-open-subject="${s.id}" class="text-left bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-emerald-300 transition flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-gradient-to-br ${s.color} text-white text-xl flex items-center justify-center shadow-sm">${s.icon}</span>
+                <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">${escapeHtml(s.badge)}</span>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(s.title)}</h3>
+              <p class="text-xs text-slate-500 leading-relaxed">${escapeHtml(s.subtitle)}</p>
+            </div>
+            <div class="text-xs font-bold text-emerald-700 inline-flex items-center gap-1 pt-1">Open Concepts &amp; Diagram →</div>
+          </button>
+        `).join('');
+      }
+
+      function openAcademySubject(subjId, conceptIdx) {
+        const subj = ACADEMY_SUBJECTS.find((s) => s.id === subjId);
+        if (!subj) return;
+        activeAcademySubject = subj;
+        activeAcademyConceptIdx = conceptIdx || 0;
+
+        document.getElementById('academy-start-screen').classList.add('hidden');
+        document.getElementById('academy-subjects-screen').classList.add('hidden');
+        document.getElementById('academy-detail-screen').classList.remove('hidden');
+
+        document.getElementById('academy-detail-title').textContent = `${subj.icon} ${subj.title}`;
+        document.getElementById('academy-detail-sub').textContent = subj.subtitle;
+        document.getElementById('academy-diagram-tag').textContent = subj.diagramTag;
+        document.getElementById('academy-diagram-box').innerHTML = subj.diagramSvg;
+
+        renderAcademyConcept();
+      }
+
+      function renderAcademyConcept() {
+        const subj = activeAcademySubject;
+        if (!subj) return;
+        const c = subj.concepts[activeAcademyConceptIdx] || subj.concepts[0];
+
+        document.getElementById('academy-concept-tabs').innerHTML = subj.concepts.map((item, idx) => `
+          <button type="button" data-concept-idx="${idx}" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${idx === activeAcademyConceptIdx ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50'}">${escapeHtml(item.name)}</button>
+        `).join('');
+
+        document.getElementById('academy-concept-heading').textContent = c.name;
+        document.getElementById('academy-concept-body').textContent = c.body;
+        document.getElementById('academy-concept-points').innerHTML = c.points.map((pt) => `
+          <li class="flex items-start gap-2"><span class="text-emerald-600 font-extrabold mt-0.5">✓</span><span>${escapeHtml(pt)}</span></li>
+        `).join('');
+
+        document.getElementById('academy-quiz-q').textContent = c.quiz.q;
+        const fb = document.getElementById('academy-quiz-feedback');
+        fb.classList.add('hidden');
+        document.getElementById('academy-quiz-opts').innerHTML = c.quiz.opts.map((opt, idx) => `
+          <button type="button" data-quiz-opt="${idx}" class="text-left px-3.5 py-2.5 rounded-xl bg-white hover:bg-emerald-100/70 border border-emerald-200 text-xs font-semibold text-slate-800 transition">${escapeHtml(opt)}</button>
+        `).join('');
+      }
+
+      function appendMentorBubble(role, text) {
+        const box = document.getElementById('mentor-messages');
+        if (!box) return;
+        const isUser = role === 'user';
+        const div = document.createElement('div');
+        div.className = isUser ? 'flex justify-end' : 'flex justify-start';
+        div.innerHTML = `<div class="max-w-[86%] rounded-2xl px-3.5 py-2.5 leading-relaxed whitespace-pre-line ${isUser ? 'bg-emerald-600 text-white font-medium rounded-br-sm' : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm shadow-sm'}">${escapeHtml(text)}</div>`;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function generateEcoMentorReply(question) {
+        const q = (question || '').toLowerCase();
+
+        // Live Firebase Portal Awareness!
+        if (/which.*tree|my tree|need.*water|alert|how many tree|status|logged/.test(q)) {
+          const total = state.trees.length;
+          if (total === 0) return 'You have 0 trees logged so far! Tap "+ Log Tree" at the top to register your first sapling with GPS and AI species detection.';
+          const needCare = state.trees.filter((t) => getEffectiveStatus(t) !== 'Healthy');
+          const co2 = state.trees.reduce((s, t) => s + (CO2_BY_STAGE[t.stage] || 4), 0);
+          if (needCare.length === 0) {
+            return `Awesome news! All ${total} logged trees are currently Healthy and recently watered (capturing ~${co2} kg CO2/year).`;
+          }
+          const list = needCare.slice(0, 5).map((t) => `• ${t.id} (${t.species}) — ${daysSince(t.lastWatered)}d unwatered`).join('\n');
+          return `Right now, ${needCare.length} of your ${total} logged trees need attention:\n${list}${needCare.length > 5 ? `\n...and ${needCare.length - 5} more.` : ''}\n\nTip: Open the Urgent Care Queue on Home and tap "Watered" with live GPS + camera proof!`;
+        }
+        if (/yellow|chlorosis|droop|brown|dry leaf|wilting/.test(q)) {
+          return 'Yellowing leaves have 2 main causes:\n1. Soft/drooping yellow leaves + wet soil = Overwatering (root oxygen loss). Pause watering for 2-3 days.\n2. Crispy brown edges + dry soil = Underwatering or heat stress. Give a deep morning watering and add a 5 cm dry-leaf mulch ring.';
+        }
+        if (/overwater|shield|cooldown|rain/.test(q)) {
+          return 'VanaRaksha\'s Overwatering Shield protects roots from fungal rot using two locks:\n• Stage Cooldowns: 24h (Sapling), 48h (Young), 72h (Mature).\n• Open-Meteo Rain Lock: Automatically locks watering when live rain >= 0.5 mm or daily forecast >= 5 mm.';
+        }
+        if (/exg|green|chlorophyll|camera|scan|plantnet|ai/.test(q)) {
+          return 'Our AI Plant Scanner combines Pl@ntNet AI v2 (routed securely via Cloudflare Worker) for species ID with the client-side Excess Green formula (ExG = 2G - R - B) to measure leaf chlorophyll greenness directly on your phone at zero server cost.';
+        }
+        if (/bengaluru|bangalore|native|best tree|species|neem|honge|peepal|jamun/.test(q)) {
+          return 'Top high-survival native species for Bengaluru:\n• Shade canopy: Neem, Honge (Pongamia), Peepal, Rain Tree (6-8 m spacing).\n• Fruit & utility: Guava, Jamun, Mango, Curry Leaf (3-4 m spacing).\n• Pollinator shrubs: Sweet Basil (Tulsi), Ixora, Hibiscus.';
+        }
+        if (/guava/.test(q)) {
+          return 'Guava Care Tip: Loves full sunlight (6+ hrs), well-drained red soil with vermicompost, and deep watering every 2-3 days as a sapling. Keep a dry-leaf mulch ring 3 cm away from the stem!';
+        }
+        if (/tulsi|basil/.test(q)) {
+          return 'Sweet Basil (Tulsi) Care Tip: Needs bright morning sun and well-drained soil. Pinch off flower buds (manjari) occasionally to keep the leaves bushy and healthy—avoid waterlogging!';
+        }
+        if (/pest|bug|aphid|mealybug|fungus|insect|neem oil/.test(q)) {
+          return 'Zero-Chemical Organic Pest Fix: Mix 5 ml cold-pressed neem oil + 2 drops mild liquid soap in 1 liter water. Spray the underside of leaves in the evening once a week for 2 weeks.';
+        }
+        if (/soil|compost|fertilizer|mulch/.test(q)) {
+          return 'Ideal Pit Mix: 60% native red loam soil + 30% vermicompost + 10% coarse sand for drainage. Top it with 5 cm of dry leaf mulch (kept 3 cm away from the stem) to cut summer evaporation by up to 60%.';
+        }
+        if (/co2|o2|carbon|oxygen|usda|climate|forecast/.test(q)) {
+          return 'VanaRaksha uses honest stage-scaled USDA i-Tree benchmarks:\n• Sapling: 4 kg CO2 & 20 kg O2/yr\n• Young: 12 kg CO2 & 65 kg O2/yr\n• Mature: 22 kg CO2 & 118 kg O2/yr\nEvery surviving sapling compounds in impact over our 10-Year Forecast!';
+        }
+        if (/gps|geofence|haversine|qr|fake|proof|firebase|cloudflare|github/.test(q)) {
+          return 'VanaRaksha Architecture (100% Free):\n• GitHub Pages hosts the offline-ready PWA 24/7.\n• Firebase Auth & Firestore store Google logins, trees, and leaderboard scores.\n• Cloudflare Worker protects our Pl@ntNet AI key.\n• Verified Watering uses 30m Haversine GPS + live camera photo with burned-in timestamp & GPS watermark!';
+        }
+        return 'Great question! I can help with:\n• Your live trees (ask "Which of my trees need water?")\n• Leaf issues ("Why are leaves turning yellow?")\n• Species care ("Guava", "Tulsi", "Bengaluru native trees")\n• Soil, compost, organic neem spray, ExG leaf health, Overwatering Shield, and CO2/O2 math.\n\nTry tapping one of the quick topic chips below!';
+      }
+
+      function openMentorDrawer(prefillQuestion) {
+        const drawer = document.getElementById('mentor-chat-drawer');
+        if (!drawer) return;
+        drawer.classList.remove('hidden');
+        const box = document.getElementById('mentor-messages');
+        if (box && box.children.length === 0) {
+          appendMentorBubble('bot', 'Hi! I am your VanaRaksha Eco-Mentor 🌿 Ask me anything about tree care, leaf health, Bengaluru species, or your live logged trees!');
+        }
+        if (prefillQuestion) {
+          appendMentorBubble('user', prefillQuestion);
+          setTimeout(() => appendMentorBubble('bot', generateEcoMentorReply(prefillQuestion)), 180);
+        }
+      }
+
+      function bindEcoAcademyAndMentor() {
+        renderAcademySubjectGrid();
+        const btnStart = document.getElementById('btn-academy-start');
+        if (btnStart) {
+          btnStart.addEventListener('click', () => {
+            document.getElementById('academy-start-screen').classList.add('hidden');
+            document.getElementById('academy-detail-screen').classList.add('hidden');
+            document.getElementById('academy-subjects-screen').classList.remove('hidden');
+          });
+        }
+        const btnBackStart = document.getElementById('btn-academy-back-start');
+        if (btnBackStart) {
+          btnBackStart.addEventListener('click', () => {
+            document.getElementById('academy-subjects-screen').classList.add('hidden');
+            document.getElementById('academy-detail-screen').classList.add('hidden');
+            document.getElementById('academy-start-screen').classList.remove('hidden');
+          });
+        }
+        const btnBackSubj = document.getElementById('btn-academy-back-subjects');
+        if (btnBackSubj) {
+          btnBackSubj.addEventListener('click', () => {
+            document.getElementById('academy-detail-screen').classList.add('hidden');
+            document.getElementById('academy-subjects-screen').classList.remove('hidden');
+          });
+        }
+        const subjGrid = document.getElementById('academy-subject-grid');
+        if (subjGrid) {
+          subjGrid.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-open-subject]');
+            if (btn) openAcademySubject(btn.dataset.openSubject, 0);
+          });
+        }
+        const cTabs = document.getElementById('academy-concept-tabs');
+        if (cTabs) {
+          cTabs.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-concept-idx]');
+            if (btn) {
+              activeAcademyConceptIdx = Number(btn.dataset.conceptIdx);
+              renderAcademyConcept();
+            }
+          });
+        }
+        const qOpts = document.getElementById('academy-quiz-opts');
+        if (qOpts) {
+          qOpts.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-quiz-opt]');
+            if (!btn || !activeAcademySubject) return;
+            const c = activeAcademySubject.concepts[activeAcademyConceptIdx];
+            const picked = Number(btn.dataset.quizOpt);
+            const fb = document.getElementById('academy-quiz-feedback');
+            fb.classList.remove('hidden');
+            if (picked === c.quiz.ans) {
+              fb.className = 'text-xs font-semibold rounded-xl p-2.5 bg-emerald-100 text-emerald-900 border border-emerald-300';
+              fb.textContent = '✅ ' + c.quiz.explain;
+            } else {
+              fb.className = 'text-xs font-semibold rounded-xl p-2.5 bg-rose-100 text-rose-900 border border-rose-300';
+              fb.textContent = '❌ Not quite! Try another option — ' + c.quiz.explain;
+            }
+          });
+        }
+
+        const fab = document.getElementById('btn-fab-mentor');
+        if (fab) fab.addEventListener('click', () => openMentorDrawer());
+        const btnOpenMentor = document.getElementById('btn-academy-open-mentor');
+        if (btnOpenMentor) btnOpenMentor.addEventListener('click', () => openMentorDrawer());
+        const btnAskTopic = document.getElementById('btn-ask-mentor-topic');
+        if (btnAskTopic) {
+          btnAskTopic.addEventListener('click', () => {
+            const topic = activeAcademySubject ? activeAcademySubject.title : 'tree care';
+            openMentorDrawer(`Tell me key tips about ${topic}`);
+          });
+        }
+        const btnClose = document.getElementById('btn-close-mentor');
+        if (btnClose) btnClose.addEventListener('click', () => document.getElementById('mentor-chat-drawer').classList.add('hidden'));
+
+        const chips = document.getElementById('mentor-quick-chips');
+        if (chips) {
+          chips.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-mentor-q]');
+            if (b) {
+              const q = b.dataset.mentorQ;
+              appendMentorBubble('user', q);
+              setTimeout(() => appendMentorBubble('bot', generateEcoMentorReply(q)), 180);
+            }
+          });
+        }
+        const form = document.getElementById('mentor-chat-form');
+        if (form) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inp = document.getElementById('mentor-input');
+            const q = (inp.value || '').trim();
+            if (!q) return;
+            inp.value = '';
+            appendMentorBubble('user', q);
+            setTimeout(() => appendMentorBubble('bot', generateEcoMentorReply(q)), 180);
+          });
+        }
+      }
+
       bindEvents();
+      bindEcoAcademyAndMentor();
       renderAll();
       updateImpactSimulator();
       // Offline-First PWA Setup (activates automatically over HTTPS on GitHub Pages)
